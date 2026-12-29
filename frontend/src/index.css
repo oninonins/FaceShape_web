@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --color-cream: #F8F7F3;
+  --color-cream-soft: #F3EFE8;
+  --color-sand: #EAE3D7;
+  --color-bronze: #BD8755;
+  --color-bronze-dark: #9B6A3E;
+  --color-ink: #1C1917;
+  --color-muted: #78716C;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+}
+
+@keyframes shutterFlash {
+  0% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-shutter-flash {
+  animation: shutterFlash 0.42s ease-out forwards;
+}
+
+/* Custom sleek range slider */
+input[type="range"].bronze-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #e7dfd3;
+  outline: none;
+}
+
+input[type="range"].bronze-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #bd8755;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(28, 25, 23, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].bronze-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+/* Hide scrollbar neatly for horizontal frame pill strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

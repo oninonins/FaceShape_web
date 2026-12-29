@@ -24,3 +24,10 @@ MAX_CONTENT_LENGTH = 8 * 1024 * 1024
 MODEL_PATH = BASE_DIR / "models" / "E17_SVM_model.joblib"
 
 LANDMARKER_PATH = BASE_DIR / "models" / "face_landmarker.task"
+
+
+# ==========================================
+# FRONTEND SPA BUILD DIRECTORY (REACT + VITE)
+# ==========================================
+
+FRONTEND_DIST_DIR = BASE_DIR / "frontend" / "dist"
