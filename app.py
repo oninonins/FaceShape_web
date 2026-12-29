@@ -1,9 +1,19 @@
 
-from flask import Flask, render_template, request, jsonify, session, url_for
+from flask import (
+    Flask,
+    render_template,
+    request,
+    jsonify,
+    session,
+    url_for,
+    send_from_directory,
+    abort,
+)
 
 from config import (
     SECRET_KEY,
-    MAX_CONTENT_LENGTH
+    MAX_CONTENT_LENGTH,
+    FRONTEND_DIST_DIR,
 )
 
 from feature_extractor import (
@@ -46,12 +56,33 @@ app.config["MAX_CONTENT_LENGTH"] = MAX_CONTENT_LENGTH
 
 
 # =====================================================
+# HELPER SPA REACT + VITE
+# =====================================================
+
+def spa_build_available():
+    return (FRONTEND_DIST_DIR / "index.html").exists()
+
+
+def serve_spa_entry():
+    return send_from_directory(FRONTEND_DIST_DIR, "index.html")
+
+
+@app.route("/assets/<path:filename>")
+def serve_spa_assets(filename):
+    assets_dir = FRONTEND_DIST_DIR / "assets"
+    if not assets_dir.exists():
+        abort(404)
+    return send_from_directory(assets_dir, filename)
+
+
+# =====================================================
 # 2. HALAMAN HOME
 # =====================================================
 
 @app.route("/")
 def home():
-
+    if spa_build_available():
+        return serve_spa_entry()
     return render_template("index.html")
 
 
@@ -99,6 +130,8 @@ def build_shape_recommendations(shape):
 
 @app.route("/deteksi")
 def detect():
+    if spa_build_available():
+        return serve_spa_entry()
 
     return render_template(
         "detect.html",
@@ -112,6 +145,8 @@ def detect():
 
 @app.route("/rekomendasi")
 def recommendation():
+    if spa_build_available():
+        return serve_spa_entry()
 
     shape = session.get("face_shape")
 
@@ -135,6 +170,50 @@ def recommendation():
         recommendations=recommendations,
         all_frames=build_frame_catalog(recommended_names)
     )
+
+
+# =====================================================
+# 4B. REST API KATALOG FRAME & SESSION (UNTUK REACT SPA)
+# =====================================================
+
+@app.route("/api/frames", methods=["GET"])
+def api_frames():
+    shapes_payload = {}
+    for shape_name in FACE_SHAPE_RECOMMENDATIONS:
+        desc, recs = build_shape_recommendations(shape_name)
+        shapes_payload[shape_name] = {
+            "description": desc,
+            "recommendations": recs,
+        }
+
+    return jsonify({
+        "success": True,
+        "all_frames": build_frame_catalog(),
+        "shapes": shapes_payload,
+    })
+
+
+@app.route("/api/session", methods=["GET"])
+def api_session():
+    shape = session.get("face_shape")
+    if shape not in FACE_SHAPE_RECOMMENDATIONS:
+        return jsonify({
+            "success": True,
+            "face_shape": None,
+            "description": None,
+            "recommendations": [],
+            "all_frames": build_frame_catalog(),
+        })
+
+    description, recommendations = build_shape_recommendations(shape)
+    recommended_names = [item["name"] for item in recommendations]
+    return jsonify({
+        "success": True,
+        "face_shape": shape,
+        "description": description,
+        "recommendations": recommendations,
+        "all_frames": build_frame_catalog(recommended_names),
+    })
 
 
 # =====================================================
