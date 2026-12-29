@@ -16,31 +16,31 @@ const SHAPE_INFO = [
     name: "Heart",
     tagline: "Dahi proporsional lebar dengan dagu meruncing lembut.",
     bestFrames: ["Aviator", "Round Frame", "Oval Frame"],
-    previewImage: "/static/images/aviator-gold.png",
+    previewImage: "/static/images/overlays/aviator-gold.png",
   },
   {
     name: "Oblong",
     tagline: "Proporsi wajah memanjang dengan garis pipi lurus.",
     bestFrames: ["Oversized", "Wayfarer", "Square Frame"],
-    previewImage: "/static/images/oversized-square.png",
+    previewImage: "/static/images/overlays/oversized-square.png",
   },
   {
     name: "Oval",
     tagline: "Proporsi seimbang dan fleksibel untuk berbagai gaya frame.",
     bestFrames: ["Wayfarer", "Square Frame", "Cat Eye"],
-    previewImage: "/static/images/wayfarer-black.png",
+    previewImage: "/static/images/overlays/wayfarer-black.png",
   },
   {
     name: "Round",
     tagline: "Kontur pipi penuh dan lembut dengan lebar & panjang seimbang.",
     bestFrames: ["Rectangle", "Square Frame", "Geometric"],
-    previewImage: "/static/images/rectangle-metal.png",
+    previewImage: "/static/images/overlays/rectangle-metal.png",
   },
   {
     name: "Square",
     tagline: "Rahang tegas dan dahi lebar dengan sudut wajah terdefinisi.",
     bestFrames: ["Round Frame", "Oval Frame", "Cat Eye"],
-    previewImage: "/static/images/round-tortoise.png",
+    previewImage: "/static/images/overlays/round-tortoise.png",
   },
 ];
 
@@ -184,7 +184,7 @@ export default function HomePage() {
                 <img
                   src={activeShape.previewImage}
                   alt={`Rekomendasi frame untuk wajah ${activeShape.name}`}
-                  className="relative z-10 w-full h-full object-contain drop-shadow-md transition-all duration-300"
+                  className="relative z-10 w-[82%] max-h-[65%] object-contain drop-shadow-[0_14px_20px_rgba(28,25,23,0.18)] transition-all duration-300"
                 />
                 <span className="absolute bottom-3 left-3 z-10 px-3 py-1 rounded-full bg-white/90 backdrop-blur-xs text-[11px] font-bold text-[#1C1917] shadow-xs">
                   Wajah {activeShape.name}

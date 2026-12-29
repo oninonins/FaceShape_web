@@ -501,7 +501,9 @@ export default function DetectPage() {
         </h1>
         <p className="text-sm sm:text-base text-[#68625C] leading-relaxed">
           Posisikan wajah di dalam bingkai untuk deteksi otomatis, analisis 13
-          fitur wajah, dan <em>Virtual Try-On</em> kacamata secara instan.
+          fitur wajah, dan{" "}
+          <span className="font-semibold text-[#1C1917]">Virtual Try-On</span>{" "}
+          kacamata secara instan.
         </p>
       </div>
 
