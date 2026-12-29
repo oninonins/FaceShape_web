@@ -1,6 +1,6 @@
 # FaceShape — Klasifikasi Bentuk Wajah (E17 SVM) & Virtual Eyewear Try-On
 
-Aplikasi web berbasis **Flask** untuk mendeteksi bentuk wajah secara real-time melalui kamera, mengklasifikasikannya ke dalam **5 kategori bentuk wajah** (`Heart`, `Oblong`, `Oval`, `Round`, `Square`) menggunakan **MediaPipe FaceLandmarker (468 titik)** dan model **SVM RBF (`E17`, 13 fitur hibrida)**, memberikan rekomendasi model frame kacamata, serta mencoba kacamata secara virtual (*Virtual Try-On*).
+Aplikasi web berbasis **Flask (Python)** + **React, Vite & Tailwind CSS** untuk mendeteksi bentuk wajah secara real-time melalui kamera, mengklasifikasikannya ke dalam **5 kategori bentuk wajah** (`Heart`, `Oblong`, `Oval`, `Round`, `Square`) menggunakan **MediaPipe FaceLandmarker (468 titik)** dan model **SVM RBF (`E17`, 13 fitur hibrida)**, memberikan rekomendasi model frame kacamata, serta mencoba kacamata secara virtual (*Virtual Try-On*).
 
 ---
 
@@ -92,9 +92,10 @@ FaceShape_web/
 
 ### Prasyarat
 - **Python 3.10** (direkomendasikan agar kompatibel penuh dengan `scikit-learn==1.6.1` dan `mediapipe==0.10.35`)
+- **Node.js >= 20** & **npm** (untuk build/dev frontend React + Vite + Tailwind CSS)
 - Webcam aktif & browser modern (Chrome / Edge / Firefox)
 
-### 1. Buat & Aktifkan Virtual Environment
+### 1. Setup Backend Python (`.venv`)
 
 **Windows (PowerShell):**
 ```powershell
@@ -110,16 +111,21 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 2. Verifikasi Model E17 (Opsional)
+### 2. Build Frontend React + Vite + Tailwind CSS
 ```bash
-python cek_model.py
+cd frontend
+npm install
+npm run build
+cd ..
 ```
 
-### 3. Jalankan Server Flask
+### 3. Jalankan Server Flask (Otomatis Menyajikan React SPA)
 ```bash
 python app.py
 ```
 Buka browser dan akses: **`http://127.0.0.1:5000`**
+
+*(Untuk mode development dengan Hot Module Reload, jalankan `python app.py` di terminal 1 dan `cd frontend && npm run dev` di terminal 2 lalu buka `http://localhost:5173` — proxy `/api` & `/static` sudah terkonfigurasi otomatis.)*
 
 ---
 
@@ -130,6 +136,8 @@ Buka browser dan akses: **`http://127.0.0.1:5000`**
 | `GET` | `/` | Halaman utama (*landing page*) |
 | `GET` | `/deteksi` | Halaman kamera, Auto Capture, hasil klasifikasi `E17`, & Try-On Studio |
 | `GET` | `/rekomendasi` | Halaman rekomendasi kacamata berdasarkan hasil `session["face_shape"]` & Try-On |
+| `GET` | `/api/frames` | Mengambil katalog 9 frame (thumbnail & overlay RGBA) serta deskripsi 5 bentuk wajah |
+| `GET` | `/api/session` | Mengambil bentuk wajah terakhir di `session["face_shape"]` beserta rekomendasinya |
 | `POST` | `/api/quality` | Memeriksa kualitas frame kamera real-time dan mengembalikan `eyewear_anchors` |
 | `POST` | `/api/analyze` | Mengekstrak 13 fitur `E17`, memprediksi bentuk wajah, dan mengembalikan skor, `eyewear_anchors`, `recommendations`, serta `all_frames` |
 
