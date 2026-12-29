@@ -84,8 +84,8 @@ export default function RecommendationPage() {
           </span>
         </h1>
         <p className="text-sm sm:text-base text-[#68625C]">
-          Disusun khusus berdasarkan hasil klasifikasi bentuk wajah{" "}
-          <strong className="text-[#1C1917]">E17 SVM</strong>.
+          Pilihan model frame yang dirancang khusus untuk menyeimbangkan
+          proporsi bentuk wajahmu.
         </p>
       </div>
 

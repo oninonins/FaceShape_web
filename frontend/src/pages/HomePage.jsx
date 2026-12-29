@@ -48,20 +48,20 @@ const STEPS = [
   {
     num: "01",
     icon: Camera,
-    title: "Auto Capture Cerdas",
-    desc: "Sistem memeriksa pose frontal, jarak kamera, dan pencahayaan secara real-time lalu memotret otomatis saat posisimu stabil.",
+    title: "Foto Otomatis",
+    desc: "Kamera membantumu menyesuaikan posisi, jarak, dan pencahayaan lalu memotret otomatis saat posisimu sudah pas.",
   },
   {
     num: "02",
     icon: ScanFace,
-    title: "Analisis 13 Fitur Wajah",
-    desc: "468 landmark wajah MediaPipe diekstrak menjadi 13 rasio geometris hibrida dan diklasifikasi menggunakan model E17 SVM.",
+    title: "Kenali Bentuk Wajah",
+    desc: "Sistem memetakan proporsi dahi, tulang pipi, rahang, dan dagu untuk mengenali karakter bentuk wajahmu.",
   },
   {
     num: "03",
     icon: Glasses,
     title: "Virtual Try-On Instan",
-    desc: "Rekomendasi kacamata langsung terpasang otomatis di wajahmu lengkap dengan pengaturan ukuran, posisi, dan unduh foto.",
+    desc: "Rekomendasi frame langsung terpasang di wajahmu lengkap dengan pengaturan ukuran, posisi, dan simpan foto.",
   },
 ];
 
@@ -122,10 +122,10 @@ export default function HomePage() {
               </a>
             </div>
 
-            {/* Trust / Tech metrics */}
+            {/* Highlights */}
             <div className="pt-4 grid grid-cols-3 gap-4 max-w-lg border-t border-[#E8E0D5]">
               <div>
-                <p className="text-xl font-extrabold text-[#1C1917]">5 Kelas</p>
+                <p className="text-xl font-extrabold text-[#1C1917]">5 Bentuk</p>
                 <p className="text-xs text-[#78716C] mt-0.5">
                   Heart • Oblong • Oval • Round • Square
                 </p>
@@ -137,9 +137,9 @@ export default function HomePage() {
                 </p>
               </div>
               <div>
-                <p className="text-xl font-extrabold text-[#1C1917]">13 Fitur</p>
+                <p className="text-xl font-extrabold text-[#1C1917]">Otomatis</p>
                 <p className="text-xs text-[#78716C] mt-0.5">
-                  Model E17 SVM • MediaPipe 468
+                  Panduan Posisi & Foto Langsung
                 </p>
               </div>
             </div>
@@ -263,14 +263,14 @@ export default function HomePage() {
             <div className="space-y-2 max-w-xl">
               <div className="inline-flex items-center gap-2 text-xs font-bold text-[#E6C7A3]">
                 <CheckCircle2 className="w-4 h-4" />
-                <span>Real-time Quality Gating • Tanpa Upload Manual</span>
+                <span>Panduan Posisi Otomatis • Tanpa Upload Manual</span>
               </div>
               <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
                 Siap mencoba frame terbaik untuk bentuk wajahmu?
               </h3>
               <p className="text-sm text-[#A8A29E]">
-                Aktifkan kamera, posisikan wajah di bingkai oval, dan biarkan
-                Auto Capture bekerja untukmu.
+                Aktifkan kamera, posisikan wajah di bingkai oval, dan dapatkan
+                rekomendasi frame beserta pratinjau langsungnya.
               </p>
             </div>
 
@@ -279,7 +279,7 @@ export default function HomePage() {
               className="shrink-0 inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-[#BD8755] text-white text-sm font-bold hover:bg-[#D19A67] transition-colors shadow-md"
             >
               <SlidersHorizontal className="w-4 h-4" />
-              <span>Buka Studio Deteksi</span>
+              <span>Mulai Deteksi Wajah</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

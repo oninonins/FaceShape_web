@@ -1,5 +1,5 @@
 import { NavLink, Link } from "react-router-dom";
-import { Glasses, ScanFace, Sparkles } from "lucide-react";
+import { ScanFace, Sparkles } from "lucide-react";
 import { useFaceShape } from "../context/FaceShapeContext";
 
 export default function Layout({ children }) {
@@ -17,10 +17,7 @@ export default function Layout({ children }) {
       {/* Sticky Translucent Navbar */}
       <header className="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-[#EAE3D7]/80">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-2.5 group">
-            <span className="w-9 h-9 rounded-xl bg-[#1C1917] text-[#E6C7A3] flex items-center justify-center shadow-sm group-hover:bg-[#BD8755] group-hover:text-white transition-colors">
-              <Glasses className="w-5 h-5" />
-            </span>
+          <Link to="/" className="flex items-center group">
             <span className="text-2xl font-extrabold tracking-tight text-[#1C1917]">
               FaceShape<span className="text-[#BD8755]">.</span>
             </span>
@@ -53,7 +50,7 @@ export default function Layout({ children }) {
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#BD8755] text-white text-xs font-bold hover:bg-[#A67344] transition-colors shadow-sm"
               >
                 <ScanFace className="w-3.5 h-3.5" />
-                <span>Mulai Scan</span>
+                <span>Cek Wajahmu</span>
               </Link>
             )}
           </div>
@@ -72,7 +69,7 @@ export default function Layout({ children }) {
             <span>Smart Eyewear Recommendation & Virtual Try-On</span>
           </div>
           <p className="text-[#78716C]">
-            © 2026 FaceShape — Powered by MediaPipe 468 & E17 SVM
+            © 2026 FaceShape. Smart Eyewear Recommendation.
           </p>
         </div>
       </footer>

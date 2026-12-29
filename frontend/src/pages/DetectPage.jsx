@@ -195,10 +195,10 @@ export default function DetectPage() {
       isAnalyzingRef.current = true;
       setIsAnalyzing(true);
       setErrorBanner("");
-      setCameraMessage("Menganalisis 13 fitur wajah menggunakan MediaPipe & E17 SVM...");
+      setCameraMessage("Sedang menganalisis proporsi wajahmu...");
       setStatusState({
         type: "warning",
-        message: "Sedang mengklasifikasi bentuk wajah...",
+        message: "Sedang mengenali bentuk wajahmu...",
       });
 
       try {
@@ -392,7 +392,7 @@ export default function DetectPage() {
       cancelAutoCaptureHold();
       setStatusState({
         type: "bad",
-        message: "Gagal memeriksa wajah. Periksa koneksi server Flask.",
+        message: "Gagal memeriksa wajah. Pastikan koneksi stabil lalu coba lagi.",
       });
     } finally {
       checkingRef.current = false;
@@ -491,7 +491,7 @@ export default function DetectPage() {
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#BD8755]">
-          AI Face Shape Studio
+          Analisis Bentuk Wajah
         </p>
         <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1C1917]">
           Kenali Bentuk{" "}
@@ -500,8 +500,8 @@ export default function DetectPage() {
           </span>
         </h1>
         <p className="text-sm sm:text-base text-[#68625C] leading-relaxed">
-          Posisikan wajah di dalam bingkai untuk deteksi otomatis, analisis 13
-          fitur wajah, dan{" "}
+          Posisikan wajah di dalam bingkai untuk foto otomatis, mengenali bentuk
+          wajahmu, dan{" "}
           <span className="font-semibold text-[#1C1917]">Virtual Try-On</span>{" "}
           kacamata secara instan.
         </p>
@@ -522,7 +522,7 @@ export default function DetectPage() {
                   Kamera Deteksi
                 </h2>
                 <p className="text-[11px] text-[#8C837A]">
-                  Real-time Quality Gating & Live Try-On
+                  Panduan Posisi & Pratinjau Kacamata
                 </p>
               </div>
             </div>
@@ -530,7 +530,7 @@ export default function DetectPage() {
             <div className="flex items-center gap-2.5 flex-wrap">
               <label
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF3EA] border border-[#E7D7C2] text-xs font-bold text-[#7C5A38] cursor-pointer select-none"
-                title="Otomatis ambil foto, analisis E17, dan buka Try-On saat posisi wajah siap"
+                title="Otomatis ambil foto, kenali bentuk wajah, dan buka Try-On saat posisi wajah siap"
               >
                 <input
                   type="checkbox"
@@ -614,7 +614,7 @@ export default function DetectPage() {
                 <Loader2 className="w-9 h-9 animate-spin text-[#E6C7A3]" />
                 <p className="text-sm font-bold">Menganalisis Bentuk Wajah...</p>
                 <p className="text-xs text-[#D6D3D1]">
-                  Ekstraksi 13 fitur E17 & menyiapkan Virtual Try-On
+                  Memetakan proporsi wajah & menyiapkan rekomendasi frame terbaikmu
                 </p>
               </div>
             )}
@@ -648,7 +648,7 @@ export default function DetectPage() {
                   Live Try-On Kacamata
                 </span>
                 <span className="text-[11px] text-[#8C7E70]">
-                  Pratinjau visual halus — tidak memengaruhi akurasi analisis E17
+                  Hanya pratinjau visual — tidak memengaruhi hasil analisis wajah
                 </span>
               </div>
 
@@ -780,8 +780,8 @@ export default function DetectPage() {
           <div>
             <h2 className="text-lg font-bold text-[#1C1917]">Panduan Deteksi</h2>
             <p className="text-xs text-[#78716C] mt-1 leading-relaxed">
-              Penuhi syarat berikut agar Auto Capture dan klasifikasi berjalan
-              akurat.
+              Ikuti panduan singkat berikut agar foto otomatis dan hasil
+              analisis bentuk wajahmu lebih akurat.
             </p>
           </div>
 
@@ -871,15 +871,15 @@ export default function DetectPage() {
         >
           <div className="text-center max-w-xl mx-auto mb-8 space-y-2">
             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#BD8755]">
-              E17 SVM Classification Result
+              Profil Bentuk Wajahmu
             </p>
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1C1917]">
               Hasil Analisis{" "}
               <span className="text-[#BD8755]">Bentuk Wajah</span>
             </h2>
             <p className="text-xs sm:text-sm text-[#78716C]">
-              Dihitung dari 13 fitur geometris wajah berbasis landmark MediaPipe
-              468.
+              Berdasarkan pemetaan proporsi dahi, tulang pipi, rahang, dan dagu
+              pada fotomu.
             </p>
           </div>
 
@@ -895,19 +895,19 @@ export default function DetectPage() {
               </h3>
               <p className="text-xs sm:text-sm text-[#57534E] leading-relaxed max-w-xs">
                 {shapeDescription ||
-                  "Klasifikasi selesai menggunakan model E17 SVM."}
+                  "Berikut hasil analisis bentuk wajah untuk membantumu memilih frame terbaik."}
               </p>
             </div>
 
-            {/* 5-Class Relative Score Bars */}
+            {/* 5-Class Similarity Bars */}
             <div className="md:col-span-7 rounded-2xl border border-[#ECE4D8] p-6 flex flex-col justify-center">
               <div className="mb-4">
                 <h3 className="text-base font-bold text-[#1C1917]">
-                  Skor Relatif Klasifikasi (5 Kelas)
+                  Tingkat Kecocokan Bentuk Wajah
                 </h3>
                 <p className="text-[11px] text-[#8C837A] mt-0.5">
-                  Skor perbandingan softmax decision function SVM, bukan
-                  probabilitas terkalibrasi.
+                  Perbandingan kemiripan proporsi wajahmu terhadap kelima
+                  kategori bentuk wajah.
                 </p>
               </div>
 
